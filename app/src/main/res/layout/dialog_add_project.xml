@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/surface"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:text="INITIALIZE_PROJECT"
+        android:textColor="@color/primary"
+        android:textSize="12sp"
+        android:letterSpacing="0.2" />
+
+    <EditText
+        android:id="@+id/etProjectName"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/login_input_bg"
+        android:hint="Project_Name"
+        android:paddingHorizontal="16dp"
+        android:textColor="@color/on_surface"
+        android:textColorHint="@color/on_surface_variant" />
+
+    <EditText
+        android:id="@+id/etProjectDesc"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/login_input_bg"
+        android:gravity="top"
+        android:hint="Project_Description"
+        android:padding="16dp"
+        android:textColor="@color/on_surface"
+        android:textColorHint="@color/on_surface_variant" />
+
+    <Button
+        android:id="@+id/btnSubmitProject"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/onboarding_button_bg"
+        android:text="CREATE_PROJECT"
+        android:textColor="@color/surface"
+        app:backgroundTint="@null" />
+
+</LinearLayout>

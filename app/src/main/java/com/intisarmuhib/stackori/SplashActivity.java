@@ -9,6 +9,8 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.SharedPreferences;
+
 public class SplashActivity extends AppCompatActivity {
 
     private ProgressBar progressBar;
@@ -41,8 +43,23 @@ public class SplashActivity extends AppCompatActivity {
                 }
             }
             
-            // After progress reaches 100%, start OnboardingActivity
-            startActivity(new Intent(SplashActivity.this, OnboardingActivity.class));
+            // Check if onboarding is complete
+            SharedPreferences preferences = getSharedPreferences("stackori_prefs", MODE_PRIVATE);
+            boolean isOnboardingComplete = preferences.getBoolean("onboarding_complete", false);
+
+            Intent intent;
+            if (!isOnboardingComplete) {
+                intent = new Intent(SplashActivity.this, OnboardingActivity.class);
+            } else {
+                // Check if user is already logged in
+                if (SupabaseManager.getCurrentUserId() != null) {
+                    intent = new Intent(SplashActivity.this, MainActivity.class);
+                } else {
+                    intent = new Intent(SplashActivity.this, LoginActivity.class);
+                }
+            }
+            
+            startActivity(intent);
             finish();
         }).start();
     }

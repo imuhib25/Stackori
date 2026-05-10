@@ -13,6 +13,8 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
+import android.content.SharedPreferences;
+
 public class OnboardingActivity extends AppCompatActivity {
 
     private ViewPager2 viewPager;
@@ -57,7 +59,11 @@ public class OnboardingActivity extends AppCompatActivity {
     }
 
     private void launchMain() {
-        startActivity(new Intent(OnboardingActivity.this, MainActivity.class));
+        // Save onboarding completion status
+        SharedPreferences preferences = getSharedPreferences("stackori_prefs", MODE_PRIVATE);
+        preferences.edit().putBoolean("onboarding_complete", true).apply();
+
+        startActivity(new Intent(OnboardingActivity.this, LoginActivity.class));
         finish();
     }
 
